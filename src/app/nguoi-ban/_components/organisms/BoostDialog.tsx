@@ -3,6 +3,7 @@ import type { Listing } from "../molecules/ListingCard";
 import type { PricingInfo } from "@/services/pricing";
 import type { BoostQuota } from "@/services/properties";
 import { computeBoostQuote } from "@/lib/boost-pricing";
+import { TierUpgradeSection } from "./tier-upgrade-section";
 
 export type PushType = "pushed" | "vip_pushed";
 
@@ -18,6 +19,8 @@ interface BoostDialogProps {
   onClose: () => void;
   selectedPushType: PushType;
   setSelectedPushType: (pushType: PushType) => void;
+  selectedUpgradeTier: number | null;
+  setSelectedUpgradeTier: (tier: number | null) => void;
   boostErrorMessage: string;
   setBoostErrorMessage: (msg: string) => void;
   isBoostSubmitting: boolean;
@@ -31,6 +34,8 @@ export function BoostDialog({
   onClose,
   selectedPushType,
   setSelectedPushType,
+  selectedUpgradeTier,
+  setSelectedUpgradeTier,
   boostErrorMessage,
   setBoostErrorMessage,
   isBoostSubmitting,
@@ -152,7 +157,8 @@ export function BoostDialog({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {boostOptions.map((option) => {
-                const isActive = selectedPushType === option.id;
+                // Chọn nâng gói (tier) sẽ bỏ chọn đẩy tin và ngược lại
+                const isActive = selectedUpgradeTier === null && selectedPushType === option.id;
 
                 return (
                   <button
@@ -160,6 +166,7 @@ export function BoostDialog({
                     type="button"
                     onClick={() => {
                       setSelectedPushType(option.id);
+                      setSelectedUpgradeTier(null);
                       setBoostErrorMessage("");
                     }}
                     className={`rounded-2xl border p-4 text-left transition-colors ${
@@ -185,10 +192,22 @@ export function BoostDialog({
             </div>
           </div>
 
+          <TierUpgradeSection
+            listing={listing}
+            pricing={pricing}
+            selectedTier={selectedUpgradeTier}
+            onSelect={(tier) => {
+              setSelectedUpgradeTier(tier);
+              setBoostErrorMessage("");
+            }}
+          />
+
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">
-            {effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
-              ? "Khi xác nhận, hệ thống sẽ tính phí chênh lệch và nâng cấp tin của bạn lên VIP, ghim trên đầu trong 30 ngày mới."
-              : "Khi xác nhận, hệ thống gọi API để trừ lượt đẩy tin (nếu là VIP) hoặc trừ tiền ví và đẩy tin của bạn lên đầu trang trong 30 ngày."}
+            {selectedUpgradeTier !== null
+              ? "Khi xác nhận, hệ thống trừ tiền ví phần phí chênh lệch (theo số ngày còn lại) và nâng gói tin ngay, không cần duyệt lại. Ngày hết hạn tin giữ nguyên."
+              : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
+                ? "Khi xác nhận, hệ thống sẽ tính phí chênh lệch và nâng cấp tin của bạn lên VIP, ghim trên đầu trong 30 ngày mới."
+                : "Khi xác nhận, hệ thống gọi API để trừ lượt đẩy tin (nếu là VIP) hoặc trừ tiền ví và đẩy tin của bạn lên đầu trang trong 30 ngày."}
           </div>
 
           {boostErrorMessage ? (
@@ -212,7 +231,13 @@ export function BoostDialog({
             disabled={isBoostSubmitting}
             className="rounded-full bg-primary px-5 py-3 text-[15px] font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isBoostSubmitting ? "Đang xử lý..." : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed" ? "Xác nhận nâng cấp" : "Xác nhận đẩy tin"}
+            {isBoostSubmitting
+              ? "Đang xử lý..."
+              : selectedUpgradeTier !== null
+                ? "Xác nhận nâng cấp gói"
+                : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
+                  ? "Xác nhận nâng cấp"
+                  : "Xác nhận đẩy tin"}
           </button>
         </div>
       </div>

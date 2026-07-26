@@ -33,6 +33,8 @@ export type Listing = {
   badge?: string;
   pushLevel?: string;
   pushExpiredAt?: string | Date;
+  tier: number;
+  expiresAtRaw?: string | Date; // raw expiresAt cho tính prorate nâng gói (expiresAt là string đã format)
 };
 
 export const statusTone: Record<ListingStatus, string> = {

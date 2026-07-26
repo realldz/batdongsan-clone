@@ -19,7 +19,7 @@ import { FilterDialog, BoostDialog, type PushType } from "../../_components/orga
 
 import { formatArea, formatCurrency, formatLocation, unwrapPaginated } from "@/lib/api-adapters";
 import { ApiError } from "@/lib/api";
-import { deleteProperty, getMyProperties, boostProperty, updatePropertyStatus, getBoostQuota, type Property, type PropertyStatus, type PropertyType, type BoostQuota } from "@/services/properties";
+import { deleteProperty, getMyProperties, boostProperty, upgradePropertyTier, updatePropertyStatus, getBoostQuota, type Property, type PropertyStatus, type PropertyType, type BoostQuota } from "@/services/properties";
 import { useWalletBalance, useRefreshWallet } from "@/lib/use-wallet-balance";
 import { getPricing, type PricingInfo } from "@/services/pricing";
 
@@ -72,7 +72,10 @@ function resolveBoostErrorMessage(error: unknown): string {
     if (msg.includes("Insufficient balance")) return "Số dư ví không đủ để đẩy tin. Vui lòng nạp thêm tiền.";
     if (msg.includes("already VIP pushed")) return "Tin này đang ở gói Đẩy tin VIP, không thể đẩy thêm.";
     if (msg.includes("already pushed")) return "Tin này đang được đẩy. Bạn có thể nâng cấp lên VIP thay vì đẩy lại.";
+    if (msg.includes("Cannot downgrade listing tier")) return "Không thể hạ cấp gói tin.";
     if (msg.includes("Cannot downgrade")) return "Không thể hạ cấp một tin đang được đẩy.";
+    if (msg.includes("no remaining duration")) return "Tin đã hết hạn hiển thị, không thể nâng cấp gói.";
+    if (msg.includes("Only active listings can be upgraded")) return "Chỉ tin đang hiển thị mới có thể nâng cấp gói.";
     if (msg.includes("Only active listings")) return "Chỉ tin đang hiển thị mới có thể đẩy.";
     if (msg.includes("not the owner")) return "Bạn không phải chủ sở hữu của tin này.";
     if (msg.includes("not found")) return "Không tìm thấy tin đăng.";
@@ -104,6 +107,8 @@ function propertyToSellerListing(property: Property): Listing {
     expiresAt: formatDate(property.expiresAt) || "--",
     status: mapPropertyStatusToListingStatus(property.status),
     packageName,
+    tier: property.tier ?? 0,
+    expiresAtRaw: property.expiresAt,
     pushLevel: property.pushLevel,
     pushExpiredAt: property.pushExpiredAt,
     inquiries: 0,
@@ -125,6 +130,7 @@ export default function RechargePage() {
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
   const [boostListing, setBoostListing] = useState<Listing | null>(null);
   const [selectedPushType, setSelectedPushType] = useState<PushType>("pushed");
+  const [selectedUpgradeTier, setSelectedUpgradeTier] = useState<number | null>(null);
   const [boostErrorMessage, setBoostErrorMessage] = useState("");
   const [isBoostSubmitting, setIsBoostSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -260,6 +266,7 @@ export default function RechargePage() {
   const openBoostDialog = (listing: Listing) => {
     setBoostErrorMessage("");
     setSelectedPushType("pushed");
+    setSelectedUpgradeTier(null);
     setBoostListing(listing);
   };
 
@@ -272,8 +279,15 @@ export default function RechargePage() {
     setBoostErrorMessage("");
 
     try {
-      const updatedProperty = await boostProperty(boostListing.id, selectedPushType);
-      toast.success(`Đã đẩy tin ${boostListing.code} thành công.`);
+      // Nâng gói tin (tier) và đẩy tin là 2 hành động loại trừ nhau trong dialog
+      const updatedProperty = selectedUpgradeTier !== null
+        ? await upgradePropertyTier(boostListing.id, selectedUpgradeTier)
+        : await boostProperty(boostListing.id, selectedPushType);
+      toast.success(
+        selectedUpgradeTier !== null
+          ? `Đã nâng cấp gói tin ${boostListing.code} thành công.`
+          : `Đã đẩy tin ${boostListing.code} thành công.`
+      );
       refreshWallet();
 
       getBoostQuota()
@@ -522,6 +536,8 @@ export default function RechargePage() {
           onClose={() => setBoostListing(null)}
           selectedPushType={selectedPushType}
           setSelectedPushType={setSelectedPushType}
+          selectedUpgradeTier={selectedUpgradeTier}
+          setSelectedUpgradeTier={setSelectedUpgradeTier}
           boostErrorMessage={boostErrorMessage}
           setBoostErrorMessage={setBoostErrorMessage}
           isBoostSubmitting={isBoostSubmitting}

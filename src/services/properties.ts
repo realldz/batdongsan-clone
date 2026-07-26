@@ -210,6 +210,11 @@ export async function boostProperty(id: string, pushType: "pushed" | "vip_pushed
   return api.post<Property>(`/properties/${id}/boost`, { pushType });
 }
 
+// Nâng cấp gói tin (1=Bạc, 2=Vàng, 3=Kim Cương) — backend chặn hạ cấp
+export async function upgradePropertyTier(id: string, tier: number) {
+  return api.post<Property>(`/properties/${id}/upgrade-tier`, { tier });
+}
+
 export interface BoostQuota {
   tier: number;
   boostMultiplier: number;

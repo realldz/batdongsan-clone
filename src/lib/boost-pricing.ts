@@ -1,4 +1,5 @@
 import type { BoostQuota } from "@/services/properties";
+import type { PricingInfo } from "@/services/pricing";
 
 export interface BoostQuote {
   isFree: boolean;
@@ -34,4 +35,37 @@ export function computeBoostQuote(
   const multiplier = tier === 0 ? 1 : boostMultiplier;
   const price = Math.ceil(effectiveBasePrice * multiplier);
   return { isFree: false, price, freeRemaining };
+}
+
+export interface TierUpgradeQuote {
+  price: number;
+  remainingDays: number;
+}
+
+// Mirror backend upgradeTier() (property.service.ts): phí = chênh lệch giá tháng
+// prorate theo ngày còn lại. Backend là nguồn tính phí thật, đây chỉ để hiển thị.
+export function computeTierUpgradeQuote(
+  pricing: PricingInfo,
+  currentTier: number,
+  newTier: number,
+  expiresAt?: string | Date,
+): TierUpgradeQuote | null {
+  if (!expiresAt || newTier <= currentTier) return null;
+
+  const expires = new Date(expiresAt).getTime();
+  const now = Date.now();
+  if (Number.isNaN(expires) || expires <= now) return null;
+
+  const monthlyByTier: Record<number, number> = {
+    0: pricing.boostBasePrice,
+    1: pricing.vipSilverMonthlyPrice,
+    2: pricing.vipGoldMonthlyPrice,
+    3: pricing.vipDiamondMonthlyPrice,
+  };
+
+  const remainingDays = Math.ceil((expires - now) / (24 * 60 * 60 * 1000));
+  const price = Math.round(
+    ((monthlyByTier[newTier] - monthlyByTier[currentTier]) / 30) * remainingDays,
+  );
+  return { price, remainingDays };
 }
