@@ -12,7 +12,7 @@ export type ListingStatus =
   | "Chờ thanh toán";
 
 export type ListingCategory = "Bán" | "Thuê";
-export type ListingPackage = "Tin thường" | "Tin VIP" | "Tin nổi bật";
+export type ListingPackage = "Tin thường" | "Tin VIP Bạc" | "Tin VIP Vàng" | "Tin VIP Kim Cương";
 
 export type Listing = {
   id: string;
@@ -85,14 +85,17 @@ export function ListingCard({ listing, onBoost, onDelete, onHide, onShow }: List
                   {listing.status}
                 </span>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-bold shadow-sm flex items-center gap-1 ${listing.packageName === "Tin VIP"
+                  className={`rounded-full px-3 py-1 text-xs font-bold shadow-sm flex items-center gap-1 ${
+                    listing.packageName === "Tin VIP Kim Cương"
+                      ? "bg-gradient-to-r from-red-500 via-rose-500 to-red-600 text-white font-extrabold shadow-[0_0_10px_rgba(244,63,94,0.5)]"
+                      : listing.packageName === "Tin VIP Vàng"
                       ? "bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-amber-950 font-extrabold border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.5)]"
-                      : listing.packageName === "Tin nổi bật"
-                        ? "bg-rose-100 text-rose-700 border border-rose-200"
-                        : "bg-gray-100 text-gray-700 border border-transparent"
-                    }`}
+                      : listing.packageName === "Tin VIP Bạc"
+                      ? "bg-gradient-to-r from-slate-300 via-gray-300 to-slate-400 text-gray-800 font-extrabold border border-gray-300 shadow-[0_0_10px_rgba(209,213,219,0.5)]"
+                      : "bg-gray-100 text-gray-700 border border-transparent"
+                  }`}
                 >
-                  {listing.packageName === "Tin VIP" && <span className="animate-pulse">✨</span>}
+                  {listing.packageName.includes("VIP") && <span className="animate-pulse">✨</span>}
                   {listing.packageName}
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-400">

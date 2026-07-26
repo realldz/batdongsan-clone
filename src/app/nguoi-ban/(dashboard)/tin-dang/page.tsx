@@ -27,7 +27,7 @@ const PAGE_SIZE = 10;
 
 const filterSections = {
   categories: ["Tất cả", "Bán", "Thuê"] as const,
-  packages: ["Tất cả", "Tin thường", "Tin VIP", "Tin nổi bật"] as const,
+  packages: ["Tất cả", "Tin thường", "Tin VIP Bạc", "Tin VIP Vàng", "Tin VIP Kim Cương"] as const,
   statuses: [
     "Tất cả",
     "Đang hiển thị",
@@ -83,10 +83,12 @@ function resolveBoostErrorMessage(error: unknown): string {
 
 function propertyToSellerListing(property: Property): Listing {
   let packageName: ListingPackage = "Tin thường";
-  if (property.pushLevel === "vip_pushed" || property.pushLevel === "vip") {
-    packageName = "Tin VIP";
-  } else if (property.pushLevel === "pushed") {
-    packageName = "Tin nổi bật";
+  if (property.tier === 3) {
+    packageName = "Tin VIP Kim Cương";
+  } else if (property.tier === 2) {
+    packageName = "Tin VIP Vàng";
+  } else if (property.tier === 1) {
+    packageName = "Tin VIP Bạc";
   }
 
   return {

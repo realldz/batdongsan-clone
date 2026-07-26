@@ -3,7 +3,7 @@ import { FilterSection } from "../molecules/FilterSection";
 
 const filterSections = {
   categories: ["Tất cả", "Bán", "Thuê"] as const,
-  packages: ["Tất cả", "Tin thường", "Tin VIP", "Tin nổi bật"] as const,
+  packages: ["Tất cả", "Tin thường", "Tin VIP Bạc", "Tin VIP Vàng", "Tin VIP Kim Cương"] as const,
   statuses: [
     "Tất cả",
     "Đang hiển thị",
