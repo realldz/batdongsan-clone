@@ -11,12 +11,11 @@ import type { PropertyType } from "@/services/properties";
 interface RecommendationSectionProps {
   title: string;
   type?: PropertyType;
-  fallback: PropertyData[];
 }
 
-export function RecommendationSection({ title, type, fallback }: RecommendationSectionProps) {
+export function RecommendationSection({ title, type }: RecommendationSectionProps) {
   const { isLoading: authLoading } = useAuth();
-  const [properties, setProperties] = useState<PropertyData[]>(fallback);
+  const [properties, setProperties] = useState<PropertyData[]>([]);
 
   useEffect(() => {
     if (authLoading) return; // chờ auth resolve, KHÔNG chặn guest
@@ -31,7 +30,7 @@ export function RecommendationSection({ title, type, fallback }: RecommendationS
           setProperties(chosen.map(propertyToPropertyData));
         }
       } catch {
-        // giữ fallback, không hiện lỗi cho section phụ
+        // không hiện lỗi cho section phụ
       }
     }
 

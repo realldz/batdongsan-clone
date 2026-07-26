@@ -21,19 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  let featuredProperties: PropertyData[] = [];
   let hotProjectsData: PropertyData[] = [];
   let newsArticles: PublicArticleCard[] = [];
 
   try {
-    const [propsResponse, hotResponse, articlesResponse] = await Promise.all([
-      searchProperties({ page: 1, perPage: 8, status: "active" }),
+    const [hotResponse, articlesResponse] = await Promise.all([
       searchProperties({ page: 1, perPage: 4, status: "active" }),
       searchArticles({ page: 1, perPage: 6, status: "published" }),
     ]);
-
-    const properties = unwrapArray<Property>(propsResponse);
-    featuredProperties = properties.map(propertyToPropertyData);
 
     const hot = unwrapArray<Property>(hotResponse);
     hotProjectsData = hot.map(propertyToPropertyData);
@@ -49,10 +44,7 @@ export default async function Home() {
       <HeroSearch />
 
       <div className="mt-8 space-y-4">
-        <RecommendationSection
-          title="Bất động sản dành cho bạn"
-          fallback={featuredProperties}
-        />
+        <RecommendationSection title="Bất động sản dành cho bạn" />
 
         <LocationGrid />
 

@@ -3,9 +3,8 @@ import { PropertyGallery } from "@/components/PropertyDetail/PropertyGallery";
 import { PropertyInfo } from "@/components/PropertyDetail/PropertyInfo";
 import { AuthorSidebar } from "@/components/PropertyDetail/AuthorSidebar";
 import { RecommendationSection } from "@/components/RecommendationSection/RecommendationSection";
-import type { PropertyData } from "@/components/PropertyCard/PropertyCard";
-import { propertyToDetailView, propertyToPropertyData, type PropertyDetailView, unwrapArray } from "@/lib/api-adapters";
-import { getPropertyById, searchProperties, type Property, type PropertyType } from "@/services/properties";
+import { propertyToDetailView, type PropertyDetailView } from "@/lib/api-adapters";
+import { getPropertyById, type PropertyType } from "@/services/properties";
 import { notFound } from "next/navigation";
 import { PublicPageLayout, TwoColumnLayout } from "@/components/templates";
 import { truncateForDescription } from "@/lib/seo-metadata";
@@ -36,24 +35,9 @@ export async function generateMetadata({
   }
 }
 
-async function getRelatedProperties(): Promise<PropertyData[]> {
-  try {
-    const response = await searchProperties({ page: 1, perPage: 4, status: "active" });
-    const properties = unwrapArray<Property>(response);
-
-    if (properties.length > 0) {
-      return properties.map(propertyToPropertyData);
-    }
-  } catch {
-    return [];
-  }
-
-  return [];
-}
-
 export default async function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [property, related] = await Promise.all([getPropertyDetail(id), getRelatedProperties()]);
+  const property = await getPropertyDetail(id);
 
   return (
     <PublicPageLayout className="bg-[#f1f5f9] py-6">
@@ -99,7 +83,6 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
               <RecommendationSection
                 title="Bất động sản dành cho bạn"
                 type={property.type as PropertyType}
-                fallback={related}
               />
             </div>
 
