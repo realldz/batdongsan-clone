@@ -169,20 +169,18 @@ export function BoostDialog({
                       setSelectedUpgradeTier(null);
                       setBoostErrorMessage("");
                     }}
-                    className={`rounded-2xl border p-4 text-left transition-colors ${
-                      isActive
+                    className={`rounded-2xl border p-4 text-left transition-colors ${isActive
                         ? "border-primary bg-red-50 text-primary"
                         : "border-gray-200 bg-white text-gray-800 hover:bg-gray-50"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="text-lg font-extrabold">{option.label}</div>
                       <div className="text-sm font-bold text-primary">{option.price}</div>
                     </div>
                     <div
-                      className={`mt-2 text-xs font-medium ${
-                        isActive ? "text-red-500" : "text-gray-500"
-                      }`}
+                      className={`mt-2 text-xs font-medium ${isActive ? "text-red-500" : "text-gray-500"
+                        }`}
                     >
                       {option.helper}
                     </div>
@@ -192,7 +190,7 @@ export function BoostDialog({
             </div>
           </div>
 
-          <TierUpgradeSection
+          {/* <TierUpgradeSection
             listing={listing}
             pricing={pricing}
             selectedTier={selectedUpgradeTier}
@@ -200,7 +198,7 @@ export function BoostDialog({
               setSelectedUpgradeTier(tier);
               setBoostErrorMessage("");
             }}
-          />
+          /> */}
 
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">
             {selectedUpgradeTier !== null
