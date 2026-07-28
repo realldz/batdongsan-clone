@@ -11,8 +11,10 @@ export async function getRecommendations(): Promise<RecommendationResult> {
   return api.get<RecommendationResult>("/recommendations", { cache: "no-store" });
 }
 
-// Chọn nhánh theo type; undefined (trang chủ) ưu tiên sale, fallback rent.
+// Chọn nhánh theo type; undefined (trang chủ) gộp cả sale + rent.
 export function pickByType(result: RecommendationResult, type?: PropertyType): Property[] {
-  const primary = type === "rent" ? result.rent : result.sale;
-  return primary?.length ? primary : (result.sale ?? result.rent ?? []);
+  if (type === "rent") return result.rent ?? [];
+  if (type === "sale") return result.sale ?? [];
+  // Trang chủ: gộp cả sale + rent
+  return [...(result.sale ?? []), ...(result.rent ?? [])];
 }
