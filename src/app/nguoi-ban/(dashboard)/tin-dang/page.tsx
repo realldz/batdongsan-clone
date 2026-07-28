@@ -129,7 +129,7 @@ export default function RechargePage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
   const [boostListing, setBoostListing] = useState<Listing | null>(null);
-  const [selectedPushType, setSelectedPushType] = useState<PushType>("pushed");
+  const [selectedPushType, setSelectedPushType] = useState<PushType>("REGULAR");
   const [selectedUpgradeTier, setSelectedUpgradeTier] = useState<number | null>(null);
   const [boostErrorMessage, setBoostErrorMessage] = useState("");
   const [isBoostSubmitting, setIsBoostSubmitting] = useState(false);
@@ -265,7 +265,7 @@ export default function RechargePage() {
 
   const openBoostDialog = (listing: Listing) => {
     setBoostErrorMessage("");
-    setSelectedPushType("pushed");
+    setSelectedPushType("REGULAR");
     setSelectedUpgradeTier(null);
     setBoostListing(listing);
   };

@@ -13,13 +13,13 @@ export interface BoostQuote {
 export function computeBoostQuote(
   quota: BoostQuota,
   currentPushLevel: string | undefined,
-  pushType: "pushed" | "vip_pushed",
+  pushType: "REGULAR" | "VIP_PUSH",
 ): BoostQuote {
   const { tier, boostMultiplier, monthlyBoostQuota, boostQuotaUsed, boostBasePrice, boostVipPrice } = quota;
   const freeRemaining = Math.max(0, monthlyBoostQuota - boostQuotaUsed);
 
-  const isVipPush = pushType === "vip_pushed";
-  const isUpgrade = currentPushLevel === "pushed" && isVipPush;
+  const isVipPush = pushType === "VIP_PUSH";
+  const isUpgrade = currentPushLevel === "REGULAR" && isVipPush;
 
   const hasFreeBoost = !isVipPush && tier > 0 && boostQuotaUsed < monthlyBoostQuota;
   if (hasFreeBoost) {

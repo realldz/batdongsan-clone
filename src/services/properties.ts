@@ -74,7 +74,7 @@ export interface Property {
   tier?: number;
   boostedAt?: string | Date;
   expiresAt?: string | Date;
-  pushLevel?: "normal" | "pushed" | "vip" | "vip_pushed";
+  pushLevel?: "normal" | "REGULAR" | "vip" | "VIP_PUSH";
   pushExpiredAt?: string | Date;
   viewCount?: number;
   vipLevel?: number;
@@ -206,7 +206,7 @@ export async function updatePropertyStatus(id: string, status: PropertyStatus) {
   return api.put<Property>(`/properties/${id}/status`, { status });
 }
 
-export async function boostProperty(id: string, pushType: "pushed" | "vip_pushed") {
+export async function boostProperty(id: string, pushType: "REGULAR" | "VIP_PUSH") {
   return api.post<Property>(`/properties/${id}/boost`, { pushType });
 }
 

@@ -5,7 +5,7 @@ import type { BoostQuota } from "@/services/properties";
 import { computeBoostQuote } from "@/lib/boost-pricing";
 import { TierUpgradeSection } from "./tier-upgrade-section";
 
-export type PushType = "pushed" | "vip_pushed";
+export type PushType = "REGULAR" | "VIP_PUSH";
 
 const TIER_LABELS: Record<number, string> = {
   0: "Tài khoản thường",
@@ -71,21 +71,21 @@ export function BoostDialog({
   const boostOptions = [
     {
       ...buildOption(
-        "pushed",
-        effectivePushLevel === "pushed" ? "Gia hạn Đẩy tin thường" : "Đẩy tin thường",
+        "REGULAR",
+        effectivePushLevel === "REGULAR" ? "Gia hạn Đẩy tin thường" : "Đẩy tin thường",
         pricing?.boostBasePrice,
       ),
       helper: "Tin được đẩy lên đầu trang, tự động ghim trong 30 ngày.",
     },
     {
       ...buildOption(
-        "vip_pushed",
-        effectivePushLevel === "pushed"
+        "VIP_PUSH",
+        effectivePushLevel === "REGULAR"
           ? "Nâng cấp lên Đẩy tin VIP"
-          : effectivePushLevel === "vip_pushed"
+          : effectivePushLevel === "VIP_PUSH"
             ? "Gia hạn Đẩy tin VIP"
             : "Đẩy tin VIP",
-        effectivePushLevel === "pushed" ? upgradePrice : pricing?.boostVipPrice,
+        effectivePushLevel === "REGULAR" ? upgradePrice : pricing?.boostVipPrice,
       ),
       helper: "Nổi bật hơn tin thường, ưu tiên hiển thị đầu, ghim trong 30 ngày.",
     },
@@ -203,7 +203,7 @@ export function BoostDialog({
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">
             {selectedUpgradeTier !== null
               ? "Khi xác nhận, hệ thống trừ tiền ví phần phí chênh lệch (theo số ngày còn lại) và nâng gói tin ngay, không cần duyệt lại. Ngày hết hạn tin giữ nguyên."
-              : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
+              : effectivePushLevel === "REGULAR" && selectedPushType === "VIP_PUSH"
                 ? "Khi xác nhận, hệ thống sẽ tính phí chênh lệch và nâng cấp tin của bạn lên VIP, ghim trên đầu trong 30 ngày mới."
                 : "Khi xác nhận, hệ thống trừ lượt đẩy tin (nếu là VIP) hoặc trừ tiền ví và đẩy tin của bạn lên đầu trang trong 30 ngày."}
           </div>
@@ -233,7 +233,7 @@ export function BoostDialog({
               ? "Đang xử lý..."
               : selectedUpgradeTier !== null
                 ? "Xác nhận nâng cấp gói"
-                : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
+                : effectivePushLevel === "REGULAR" && selectedPushType === "VIP_PUSH"
                   ? "Xác nhận nâng cấp"
                   : "Xác nhận đẩy tin"}
           </button>
