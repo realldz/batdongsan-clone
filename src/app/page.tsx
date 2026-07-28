@@ -44,7 +44,8 @@ export default async function Home() {
       <HeroSearch />
 
       <div className="mt-8 space-y-4">
-        <RecommendationSection title="Bất động sản dành cho bạn" />
+        <RecommendationSection title="Bất động sản bán dành cho bạn" type="sale" />
+        <RecommendationSection title="Bất động sản cho thuê dành cho bạn" type="rent" />
 
         <LocationGrid />
 
