@@ -66,6 +66,7 @@ export function CreateListingProvider({ children }: { children: React.ReactNode 
   const [startDate, setStartDate] = useState<Date | null>(new Date());
   const [couponCode, setCouponCode] = useState<string>("");
   const [couponDiscount, setCouponDiscount] = useState<number>(0);
+  const [couponDiscountType, setCouponDiscountType] = useState<"percentage" | "fixed_amount">("fixed_amount");
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -529,6 +530,8 @@ export function CreateListingProvider({ children }: { children: React.ReactNode 
         setCouponCode,
         couponDiscount,
         setCouponDiscount,
+        couponDiscountType,
+        setCouponDiscountType,
         isSubmitting,
         submitMessage,
         setSubmitMessage,

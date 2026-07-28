@@ -5,7 +5,7 @@ import { X, Tag, Loader2 } from "lucide-react";
 interface CouponModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onApply: (code: string, discount: number) => void;
+  onApply: (code: string, discount: number, discountType: "percentage" | "fixed_amount") => void;
 }
 
 export function CouponModal({ isOpen, onClose, onApply }: CouponModalProps) {
@@ -23,7 +23,7 @@ export function CouponModal({ isOpen, onClose, onApply }: CouponModalProps) {
     try {
       const res = await validateCoupon(code, "all");
       if (res.valid) {
-        onApply(code, res.discountValue);
+        onApply(code, res.discountValue, res.discountType);
         onClose();
       } else {
         setError(res.message || "Mã khuyến mãi không hợp lệ");

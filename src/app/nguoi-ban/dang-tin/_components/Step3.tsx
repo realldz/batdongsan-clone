@@ -34,6 +34,8 @@ export function Step3({
     setCouponCode,
     couponDiscount,
     setCouponDiscount,
+    couponDiscountType,
+    setCouponDiscountType,
   } = useCreateListing();
 
   const { tiers, loading, error } = usePricingData();
@@ -71,6 +73,12 @@ export function Step3({
 
   const priceAfterDurationDiscount = Math.round(originalPrice * (1 - durationDiscount));
   const totalPrice = priceAfterDurationDiscount; // Giá trước khi áp dụng coupon ngoài
+
+  // Tính discount thực tế từ coupon (hỗ trợ cả giảm % và giảm trực tiếp)
+  const computedCouponDiscount =
+    couponDiscountType === "percentage"
+      ? Math.round(totalPrice * couponDiscount / 100)
+      : couponDiscount;
 
   return (
     <div className="flex-1 w-[700px] max-w-full mx-auto px-4 py-8 pb-32">
@@ -142,9 +150,10 @@ export function Step3({
       <CouponModal
         isOpen={isCouponModalOpen}
         onClose={() => setIsCouponModalOpen(false)}
-        onApply={(code, discount) => {
+        onApply={(code, discount, discountType) => {
           setCouponCode(code);
           setCouponDiscount(discount);
+          setCouponDiscountType(discountType);
         }}
       />
 
@@ -154,12 +163,18 @@ export function Step3({
         isSubmitting={isSubmitting}
         isEditMode={isEditMode}
         totalPrice={totalPrice}
-        discount={couponDiscount}
+        discount={computedCouponDiscount}
         couponCode={couponCode}
+        couponLabel={
+          couponDiscountType === "percentage"
+            ? `Mã ${couponCode} (-${couponDiscount}%)`
+            : `Mã ${couponCode} (-${computedCouponDiscount.toLocaleString("vi-VN")} đ)`
+        }
         onOpenCouponModal={() => setIsCouponModalOpen(true)}
         onRemoveCoupon={() => {
           setCouponCode("");
           setCouponDiscount(0);
+          setCouponDiscountType("fixed_amount");
         }}
         isPaid={isPaid}
       />

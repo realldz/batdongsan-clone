@@ -9,6 +9,7 @@ interface PaymentFooterProps {
   totalPrice: number;
   discount: number;
   couponCode: string;
+  couponLabel?: string;
   onOpenCouponModal: () => void;
   onRemoveCoupon: () => void;
   isPaid?: boolean;
@@ -22,6 +23,7 @@ export function PaymentFooter({
   totalPrice,
   discount,
   couponCode,
+  couponLabel,
   onOpenCouponModal,
   onRemoveCoupon,
   isPaid = false,
@@ -51,9 +53,9 @@ export function PaymentFooter({
             </div>
             <div className="flex items-center gap-2">
               {couponCode ? (
-                <div className="flex items-center gap-1.5 text-[12px] bg-green-50 text-green-700 px-2 py-0.5 rounded font-medium border border-green-200">
+              <div className="flex items-center gap-1.5 text-[12px] bg-green-50 text-green-700 px-2 py-0.5 rounded font-medium border border-green-200">
                   <Tag size={12} />
-                  <span>Mã {couponCode} (-{discount.toLocaleString("vi-VN")} đ)</span>
+                  <span>{couponLabel || `Mã ${couponCode} (-${discount.toLocaleString("vi-VN")} đ)`}</span>
                   <button onClick={onRemoveCoupon} className="hover:text-green-900 font-bold ml-1">✕</button>
                 </div>
               ) : (

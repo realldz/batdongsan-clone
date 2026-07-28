@@ -144,6 +144,8 @@ export interface CreateListingContextType {
   setCouponCode: React.Dispatch<React.SetStateAction<string>>;
   couponDiscount: number;
   setCouponDiscount: React.Dispatch<React.SetStateAction<number>>;
+  couponDiscountType: "percentage" | "fixed_amount";
+  setCouponDiscountType: React.Dispatch<React.SetStateAction<"percentage" | "fixed_amount">>;
 
   isSubmitting: boolean;
   submitMessage: string;
