@@ -170,8 +170,8 @@ export function BoostDialog({
                       setBoostErrorMessage("");
                     }}
                     className={`rounded-2xl border p-4 text-left transition-colors ${isActive
-                        ? "border-primary bg-red-50 text-primary"
-                        : "border-gray-200 bg-white text-gray-800 hover:bg-gray-50"
+                      ? "border-primary bg-red-50 text-primary"
+                      : "border-gray-200 bg-white text-gray-800 hover:bg-gray-50"
                       }`}
                   >
                     <div className="flex items-center justify-between">
@@ -205,7 +205,7 @@ export function BoostDialog({
               ? "Khi xác nhận, hệ thống trừ tiền ví phần phí chênh lệch (theo số ngày còn lại) và nâng gói tin ngay, không cần duyệt lại. Ngày hết hạn tin giữ nguyên."
               : effectivePushLevel === "pushed" && selectedPushType === "vip_pushed"
                 ? "Khi xác nhận, hệ thống sẽ tính phí chênh lệch và nâng cấp tin của bạn lên VIP, ghim trên đầu trong 30 ngày mới."
-                : "Khi xác nhận, hệ thống gọi API để trừ lượt đẩy tin (nếu là VIP) hoặc trừ tiền ví và đẩy tin của bạn lên đầu trang trong 30 ngày."}
+                : "Khi xác nhận, hệ thống trừ lượt đẩy tin (nếu là VIP) hoặc trừ tiền ví và đẩy tin của bạn lên đầu trang trong 30 ngày."}
           </div>
 
           {boostErrorMessage ? (
