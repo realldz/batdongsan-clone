@@ -88,12 +88,12 @@ export function ListingCard({ listing, onBoost, onDelete, onHide, onShow }: List
                 </span>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold shadow-sm flex items-center gap-1 ${listing.packageName === "Tin VIP Kim Cương"
-                      ? "bg-gradient-to-r from-red-500 via-rose-500 to-red-600 text-white font-extrabold shadow-[0_0_10px_rgba(244,63,94,0.5)]"
-                      : listing.packageName === "Tin VIP Vàng"
-                        ? "bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-amber-950 font-extrabold border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.5)]"
-                        : listing.packageName === "Tin VIP Bạc"
-                          ? "bg-gradient-to-r from-slate-300 via-gray-300 to-slate-400 text-gray-800 font-extrabold border border-gray-300 shadow-[0_0_10px_rgba(209,213,219,0.5)]"
-                          : "bg-gray-100 text-gray-700 border border-transparent"
+                    ? "bg-gradient-to-r from-red-500 via-rose-500 to-red-600 text-white font-extrabold shadow-[0_0_10px_rgba(244,63,94,0.5)]"
+                    : listing.packageName === "Tin VIP Vàng"
+                      ? "bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-amber-950 font-extrabold border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.5)]"
+                      : listing.packageName === "Tin VIP Bạc"
+                        ? "bg-gradient-to-r from-slate-300 via-gray-300 to-slate-400 text-gray-800 font-extrabold border border-gray-300 shadow-[0_0_10px_rgba(209,213,219,0.5)]"
+                        : "bg-gray-100 text-gray-700 border border-transparent"
                     }`}
                 >
                   {listing.packageName.includes("VIP") && <span className="animate-pulse">✨</span>}
@@ -101,10 +101,10 @@ export function ListingCard({ listing, onBoost, onDelete, onHide, onShow }: List
                 </span>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold shadow-sm flex items-center gap-1 ${listing.pushLevel === "vip_pushed" || listing.pushLevel === "vip"
-                      ? "bg-gradient-to-r from-purple-500 via-violet-500 to-purple-600 text-white font-extrabold shadow-[0_0_10px_rgba(139,92,246,0.5)]"
-                      : listing.pushLevel === "pushed"
-                        ? "bg-gradient-to-r from-blue-400 via-sky-400 to-blue-500 text-white font-extrabold shadow-[0_0_10px_rgba(56,189,248,0.4)]"
-                        : "bg-gray-100 text-gray-500 border border-gray-200"
+                    ? "bg-gradient-to-r from-purple-500 via-violet-500 to-purple-600 text-white font-extrabold shadow-[0_0_10px_rgba(139,92,246,0.5)]"
+                    : listing.pushLevel === "pushed"
+                      ? "bg-gradient-to-r from-blue-400 via-sky-400 to-blue-500 text-white font-extrabold shadow-[0_0_10px_rgba(56,189,248,0.4)]"
+                      : "bg-gray-100 text-gray-500 border border-gray-200"
                     }`}
                 >
                   {listing.pushLevel === "vip_pushed" || listing.pushLevel === "vip"
@@ -205,7 +205,6 @@ export function ListingCard({ listing, onBoost, onDelete, onHide, onShow }: List
                   className="inline-flex items-center gap-1.5 rounded-full bg-gray-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-black"
                 >
                   Đẩy tin
-                  <ChevronDown className="h-4 w-4" />
                 </button>
               )}
             </div>
