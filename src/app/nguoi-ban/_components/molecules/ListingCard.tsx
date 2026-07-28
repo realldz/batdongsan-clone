@@ -100,6 +100,21 @@ export function ListingCard({ listing, onBoost, onDelete, onHide, onShow }: List
                   {listing.packageName.includes("VIP") && <span className="animate-pulse">✨</span>}
                   {listing.packageName}
                 </span>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-bold shadow-sm flex items-center gap-1 ${
+                    listing.pushLevel === "vip_pushed" || listing.pushLevel === "vip"
+                      ? "bg-gradient-to-r from-purple-500 via-violet-500 to-purple-600 text-white font-extrabold shadow-[0_0_10px_rgba(139,92,246,0.5)]"
+                      : listing.pushLevel === "pushed"
+                      ? "bg-gradient-to-r from-blue-400 via-sky-400 to-blue-500 text-white font-extrabold shadow-[0_0_10px_rgba(56,189,248,0.4)]"
+                      : "bg-gray-100 text-gray-500 border border-gray-200"
+                  }`}
+                >
+                  {listing.pushLevel === "vip_pushed" || listing.pushLevel === "vip"
+                    ? <>🚀 Đẩy VIP</>
+                    : listing.pushLevel === "pushed"
+                    ? <>⚡ Đẩy thường</>
+                    : "Chưa đẩy tin"}
+                </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-400">
                   Mã tin {listing.code}
                 </span>
